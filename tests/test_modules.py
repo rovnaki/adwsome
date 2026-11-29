@@ -14,7 +14,7 @@ import uuid
 from impacket.ldap import ldaptypes as l
 from impacket.ldap.ldaptypes import LDAP_SID
 
-from rovnaki import cli, collect, dns, objects, soap
+from adwsome import cli, collect, dns, objects, soap
 
 
 def sid_bytes(canonical: str) -> bytes:

@@ -1,4 +1,4 @@
-"""Module entry point for ``python -m rovnaki``."""
+"""Module entry point for ``python -m adwsome``."""
 
 import sys
 

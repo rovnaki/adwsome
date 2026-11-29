@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking a look at `rovnaki`.
+Thanks for taking a look at `adwsome`.
 
 ## Development setup
 

@@ -1,6 +1,6 @@
-# rovnaki
+# adwsome
 
-**One CLI for Active Directory Web Services.** `rovnaki` folds the useful parts of
+**One CLI for Active Directory Web Services.** `adwsome` folds the useful parts of
 [Soaphound.py](https://github.com/j4s0nmo0n/Soaphound.py),
 [sopa](https://github.com/Macmod/sopa) and
 [SOAPy](https://github.com/logangoins/SoaPy) into a single Python tool with
@@ -8,7 +8,7 @@ netexec/impacket-style flags: authenticate once, then enumerate, query, create,
 modify, attack and collect over ADWS (TCP 9389) without touching LDAP or SMB.
 
 ```
-rovnaki -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' info --dcs
+adwsome -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' info --dcs
 ```
 
 > **Status: 0.1.0, experimental.** This project was **vibe coded with
@@ -30,7 +30,7 @@ supports the same directory reads and writes as LDAP, plus a set of
 "custom actions" (ADCAP) for password operations, name translation, group
 membership and topology discovery.
 
-`rovnaki` speaks ADWS natively:
+`adwsome` speaks ADWS natively:
 
 * NNS/NMF framing and NTLM/Kerberos authentication (vendored from Soaphound's
   MIT-licensed protocol stack)
@@ -47,14 +47,14 @@ Python 3.10+ is required.
 ### Download a release (recommended)
 
 Open the repository's **Releases** page. For a one-file download, grab
-`rovnaki-0.1.0-release.zip` (wheel + source archive + this install guide), or
-download `rovnaki-0.1.0-py3-none-any.whl` directly. Install with
+`adwsome-0.1.0-release.zip` (wheel + source archive + this install guide), or
+download `adwsome-0.1.0-py3-none-any.whl` directly. Install with
 [pipx](https://pipx.pypa.io/):
 
 ```bash
-pipx install ./rovnaki-0.1.0-py3-none-any.whl
-pipx inject rovnaki dsinternals   # optional: shadow-credential commands
-rovnaki --version
+pipx install ./adwsome-0.1.0-py3-none-any.whl
+pipx inject adwsome dsinternals   # optional: shadow-credential commands
+adwsome --version
 ```
 
 See [INSTALL.md](INSTALL.md) for the venv, source and verification options.
@@ -62,20 +62,20 @@ See [INSTALL.md](INSTALL.md) for the venv, source and verification options.
 ### From source
 
 ```bash
-git clone https://github.com/rovnaki/rovnaki.git
-cd rovnaki
+git clone https://github.com/rovnaki/adwsome.git
+cd adwsome
 python3 -m venv .venv
 . .venv/bin/activate
 pip install '.[shadow]'
-rovnaki --version
+adwsome --version
 ```
 
-Replace `rovnaki` with the repository owner once published.
+Replace `adwsome` with the repository owner once published.
 
 Or run it from a checkout without installing:
 
 ```bash
-python -m rovnaki --help
+python -m adwsome --help
 ```
 
 For development:
@@ -91,30 +91,30 @@ python -m unittest discover -s tests -v
 
 ```bash
 # Password auth
-rovnaki -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' info
+adwsome -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' info
 
 # NT hash auth
-rovnaki -dc dc01.corp.local -d CORP -u alice -H aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0 query -f '(objectClass=user)'
+adwsome -dc dc01.corp.local -d CORP -u alice -H aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0 query -f '(objectClass=user)'
 
 # Kerberos ccache (realm is uppercased automatically)
-rovnaki -dc dc01.corp.local -d CORP -u alice -k --ccache /tmp/krb5cc_1000 info
+adwsome -dc dc01.corp.local -d CORP -u alice -k --ccache /tmp/krb5cc_1000 info
 
 # Kerberos with a password, NT hash or AES key (obtains a TGT from the KDC)
-rovnaki -dc dc01.corp.local -d CORP -u alice -k -p 'P@ssw0rd!' info
-rovnaki -dc dc01.corp.local -d CORP -u alice -k -H 31d6cfe0d16ae931b73c59d7e0c089c0 info
-rovnaki -dc dc01.corp.local -d CORP -u alice --aes-key 0123456789abcdef0123456789abcdef info
+adwsome -dc dc01.corp.local -d CORP -u alice -k -p 'P@ssw0rd!' info
+adwsome -dc dc01.corp.local -d CORP -u alice -k -H 31d6cfe0d16ae931b73c59d7e0c089c0 info
+adwsome -dc dc01.corp.local -d CORP -u alice --aes-key 0123456789abcdef0123456789abcdef info
 
 # Through a SOCKS5 proxy (hostnames resolved by the proxy)
-rovnaki -dc dc01.corp.local -x socks5://127.0.0.1:1080 -d CORP -u alice -p 'P@ssw0rd!' info
+adwsome -dc dc01.corp.local -x socks5://127.0.0.1:1080 -d CORP -u alice -p 'P@ssw0rd!' info
 
 # impacket-style target
-rovnaki CORP/alice:'P@ssw0rd!'@dc01.corp.local info
+adwsome CORP/alice:'P@ssw0rd!'@dc01.corp.local info
 ```
 
 Global flags may appear **before or after** the module:
 
 ```bash
-rovnaki query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' -f '(objectClass=user)'
+adwsome query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' -f '(objectClass=user)'
 ```
 
 Passwords containing `!`, `$` or spaces should be single-quoted to protect them
@@ -209,23 +209,23 @@ pip install '.[shadow]'
 
 ```bash
 # Domain controllers and functional levels
-rovnaki -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' info --dcs
+adwsome -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' info --dcs
 
 # Users with adminCount set
-rovnaki query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
+adwsome query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
   -f '(&(objectClass=user)(adminCount=1))' \
   --attrs sAMAccountName,memberOf,userAccountControl --count
 
 # Read a specific object, including binary attributes (rendered/JSON-safe)
-rovnaki get -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' alice \
+adwsome get -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' alice \
   --attrs memberOf,userAccountControl,objectSid
 
 # Who is in Domain Admins, recursively?
-rovnaki members -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
+adwsome members -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
   --recursive 'Domain Admins'
 
 # Find unconstrained delegation computers
-rovnaki query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
+adwsome query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
   -f '(&(objectClass=computer)(userAccountControl:1.2.840.113556.1.4.803:=524288))' \
   --attrs sAMAccountName,dNSHostName
 ```
@@ -234,70 +234,70 @@ rovnaki query -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
 
 ```bash
 # Create a disabled user in an OU
-rovnaki create user bob --ou 'OU=Staff,DC=corp,DC=local' --disabled
+adwsome create user bob --ou 'OU=Staff,DC=corp,DC=local' --disabled
 
 # Create an enabled user with a password
-rovnaki create user bob --ou 'OU=Staff,DC=corp,DC=local' \
+adwsome create user bob --ou 'OU=Staff,DC=corp,DC=local' \
   --account-password 'Str0ng!Passw0rd'
 
 # Create a computer (a random password is generated and printed) and a group
-rovnaki create computer WS01
-rovnaki create group 'Helpdesk' --scope global
+adwsome create computer WS01
+adwsome create group 'Helpdesk' --scope global
 
 # Generic edits
-rovnaki attr add alice description 'Contractor'
-rovnaki attr replace alice title 'Engineer'
-rovnaki attr delete alice description
+adwsome attr add alice description 'Contractor'
+adwsome attr replace alice title 'Engineer'
+adwsome attr delete alice description
 
 # Password operations
-rovnaki password set bob 'NewStr0ng!Pass'
-rovnaki password change bob 'NewStr0ng!Pass' 'EvenNewer!Pass'
+adwsome password set bob 'NewStr0ng!Pass'
+adwsome password change bob 'NewStr0ng!Pass' 'EvenNewer!Pass'
 
 # SPNs and pre-auth
-rovnaki spn --add 'HOST/ws01.corp.local' WS01$
-rovnaki spn --clear WS01$
-rovnaki asrep --disable alice
-rovnaki asrep alice            # clear the flag
+adwsome spn --add 'HOST/ws01.corp.local' WS01$
+adwsome spn --clear WS01$
+adwsome asrep --disable alice
+adwsome asrep alice            # clear the flag
 ```
 
 ### Delegation and shadow credentials
 
 ```bash
 # Resource-based constrained delegation: allow WS01$ to impersonate to DC01$
-rovnaki rbcd add 'CN=DC01,OU=Domain Controllers,DC=corp,DC=local' 'CN=WS01,CN=Computers,DC=corp,DC=local'
-rovnaki rbcd remove 'CN=DC01,OU=Domain Controllers,DC=corp,DC=local' 'CN=WS01,CN=Computers,DC=corp,DC=local'
+adwsome rbcd add 'CN=DC01,OU=Domain Controllers,DC=corp,DC=local' 'CN=WS01,CN=Computers,DC=corp,DC=local'
+adwsome rbcd remove 'CN=DC01,OU=Domain Controllers,DC=corp,DC=local' 'CN=WS01,CN=Computers,DC=corp,DC=local'
 
 # Shadow credentials: add a key credential and export a PFX
-rovnaki shadow add alice --export PFX --cert-filename alice-shadow
-rovnaki shadow list alice
-rovnaki shadow info alice --device-id 11111111-2222-3333-4444-555555555555
-rovnaki shadow remove alice --device-id 11111111-2222-3333-4444-555555555555
-rovnaki shadow clear alice
+adwsome shadow add alice --export PFX --cert-filename alice-shadow
+adwsome shadow list alice
+adwsome shadow info alice --device-id 11111111-2222-3333-4444-555555555555
+adwsome shadow remove alice --device-id 11111111-2222-3333-4444-555555555555
+adwsome shadow clear alice
 ```
 
 ### DNS
 
 ```bash
-rovnaki dns list --zone corp.local
-rovnaki dns add www --zone corp.local --ip 10.0.0.50 --ttl 300
-rovnaki dns modify www --zone corp.local --ip 10.0.0.50 --new-ip 10.0.0.51
-rovnaki dns remove www --zone corp.local
-rovnaki dns tombstone www --zone corp.local
-rovnaki dns resurrect www --zone corp.local
+adwsome dns list --zone corp.local
+adwsome dns add www --zone corp.local --ip 10.0.0.50 --ttl 300
+adwsome dns modify www --zone corp.local --ip 10.0.0.50 --new-ip 10.0.0.51
+adwsome dns remove www --zone corp.local
+adwsome dns tombstone www --zone corp.local
+adwsome dns resurrect www --zone corp.local
 ```
 
 ### Certificate services and trusts
 
 ```bash
-rovnaki cert-find
-rovnaki trust
-rovnaki trust --audit
+adwsome cert-find
+adwsome trust
+adwsome trust --audit
 ```
 
 ### BloodHound collection
 
 ```bash
-rovnaki collect -c Stealth -o ./bh --zip
+adwsome collect -c Stealth -o ./bh --zip
 # -> ./bh/<timestamp>bloodhound.zip
 ```
 
@@ -311,10 +311,10 @@ SYSVOL/GPO-file data are not included.
 ### Shell
 
 ```bash
-rovnaki -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' shell
-rovnaki> query -f '(objectClass=user)' --attrs sAMAccountName --count
-rovnaki> get alice
-rovnaki> exit
+adwsome -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' shell
+adwsome> query -f '(objectClass=user)' --attrs sAMAccountName --count
+adwsome> get alice
+adwsome> exit
 ```
 
 Shell commands reuse the connection settings supplied on the command line.
@@ -327,7 +327,7 @@ The shell is deliberately simple (one command per line, no job control).
 Add `--json` to any module to suppress banners/tables and emit JSON:
 
 ```bash
-rovnaki -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
+adwsome -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd!' \
   query -f '(objectClass=user)' --attrs sAMAccountName --json
 ```
 
@@ -338,7 +338,7 @@ base64-encoded in JSON and rendered as readable SID/GUID/hex in tables.
 
 ## How it maps to the original tools
 
-| Capability | Soaphound.py | sopa | SOAPy | rovnaki |
+| Capability | Soaphound.py | sopa | SOAPy | adwsome |
 |---|---|---|---|---|
 | ADWS transport (NNS/NMF/NBFSE) | ✅ | ✅ (go-adws) | ✅ | ✅ vendored MIT stack |
 | Query/get objects | ✅ | ✅ | ✅ | `query`, `get` |
@@ -368,7 +368,7 @@ than cloning any one upstream command set.
 ## Architecture
 
 ```
-rovnaki/
+adwsome/
 ├── cli.py           # argument parsing, dispatch, netexec-style UX
 ├── connection.py    # ADWSConnection: channels, rootDSE, query/get/put/create, ADCAP
 ├── soap.py          # SOAP envelopes, WS-Enumeration/Transfer, MS-ADCAP builders/parsers
@@ -415,7 +415,7 @@ long-lived sessions.
 
 ## Legal
 
-`rovnaki` is intended for authorized security testing, red-team engagements,
+`adwsome` is intended for authorized security testing, red-team engagements,
 lab research and administration of systems you own or have explicit written
 permission to test. Unauthorized access to computer systems is illegal. You are
 responsible for complying with your engagement rules and applicable law.
@@ -424,7 +424,7 @@ responsible for complying with your engagement rules and applicable law.
 
 ## Credits and license
 
-`rovnaki` is **MIT-licensed and free to use, modify and redistribute**; see
+`adwsome` is **MIT-licensed and free to use, modify and redistribute**; see
 [LICENSE](LICENSE) and [NOTICE](NOTICE). It is an experimental tool, built by
 vibe coding with **DeepSeek V4.1 Flash**, and comes with no warranty.
 

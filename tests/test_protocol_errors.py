@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from rovnaki.protocol import ms_nmf, ms_nns
+from adwsome.protocol import ms_nmf, ms_nns
 
 
 class NMFErrorTests(unittest.TestCase):

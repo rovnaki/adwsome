@@ -13,8 +13,8 @@ import base64
 import unittest
 import xml.etree.ElementTree as ET
 
-from rovnaki import soap
-from rovnaki.connection import ADWSConnection, ADWSTransportError, Credentials
+from adwsome import soap
+from adwsome.connection import ADWSConnection, ADWSTransportError, Credentials
 
 NS = (
     f'xmlns:s="{soap.NS["s"]}" '

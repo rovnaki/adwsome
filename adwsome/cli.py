@@ -1,4 +1,4 @@
-"""Command line interface for rovnaki."""
+"""Command line interface for adwsome."""
 
 from __future__ import annotations
 
@@ -118,19 +118,19 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(common, suppress=True)
 
     parser = argparse.ArgumentParser(
-        prog="rovnaki",
-        description="rovnaki - a unified Active Directory Web Services toolkit",
+        prog="adwsome",
+        description="adwsome - a unified Active Directory Web Services toolkit",
         epilog=(
             "examples:\n"
-            "  rovnaki -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd' info\n"
-            "  rovnaki 10.0.0.10 -d CORP -u alice -H :NTHASH query -f '(objectClass=user)'\n"
-            "  rovnaki CORP/alice:'P@ssw0rd'@dc01.corp.local members 'Domain Admins'\n"
-            "  rovnaki dc01.corp.local -k -d CORP -u alice collect --zip"
+            "  adwsome -dc dc01.corp.local -d CORP -u alice -p 'P@ssw0rd' info\n"
+            "  adwsome 10.0.0.10 -d CORP -u alice -H :NTHASH query -f '(objectClass=user)'\n"
+            "  adwsome CORP/alice:'P@ssw0rd'@dc01.corp.local members 'Domain Admins'\n"
+            "  adwsome dc01.corp.local -k -d CORP -u alice collect --zip"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     add_common(parser, suppress=False)
-    parser.add_argument("--version", action="version", version=f"rovnaki {__version__}")
+    parser.add_argument("--version", action="version", version=f"adwsome {__version__}")
     sub = parser.add_subparsers(dest="module", metavar="MODULE")
     sub.required = True
 
@@ -258,7 +258,7 @@ def build_parser() -> argparse.ArgumentParser:
     group.add_argument("--enable", dest="enable", action="store_true", default=True)
     group.add_argument("--disable", dest="enable", action="store_false")
 
-    _sub(sub, "shell", "interactive rovnaki shell", common=common)
+    _sub(sub, "shell", "interactive adwsome shell", common=common)
     return parser
 
 
@@ -924,10 +924,10 @@ def cmd_shell(args: argparse.Namespace, conn: ADWSConnection) -> None:
         base.append("--json")
     if args.debug:
         base.append("--debug")
-    print("rovnaki interactive shell - type 'help' for commands, 'exit' to quit")
+    print("adwsome interactive shell - type 'help' for commands, 'exit' to quit")
     while True:
         try:
-            line = input("rovnaki> ").strip()
+            line = input("adwsome> ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             break

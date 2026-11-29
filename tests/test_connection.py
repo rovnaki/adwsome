@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from rovnaki import soap
-from rovnaki.connection import ADWSConnection, Credentials
+from adwsome import soap
+from adwsome.connection import ADWSConnection, Credentials
 
 NS = (
     'xmlns:s="http://www.w3.org/2003/05/soap-envelope" '

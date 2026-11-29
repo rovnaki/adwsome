@@ -7,7 +7,7 @@ build:
 	python -m build
 
 verify:
-	python -m compileall -q rovnaki
+	python -m compileall -q adwsome
 	python -m unittest discover -s tests
 
 clean:
@@ -16,4 +16,4 @@ clean:
 
 release:
 	python -m build
-	cd dist && sha256sum rovnaki-* > SHA256SUMS
+	cd dist && sha256sum adwsome-* > SHA256SUMS

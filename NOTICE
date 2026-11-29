@@ -1,16 +1,16 @@
-rovnaki
+adwsome
 =======
 
-Copyright (c) 2026 rovnaki contributors
+Copyright (c) 2026 adwsome contributors
 Licensed under the MIT License (see LICENSE). This is an experimental tool,
 vibe coded with DeepSeek V4.1 Flash, and is provided without warranty.
 
 This project contains code derived from Soaphound.py
 (https://github.com/j4s0nmo0n/Soaphound.py), Copyright (c) Soaphound
 contributors, licensed under the MIT License. The vendored files live in
-rovnaki/protocol/ (ms_nns.py, ms_nmf.py, encoder/) and retain their original
+adwsome/protocol/ (ms_nns.py, ms_nmf.py, encoder/) and retain their original
 copyright headers where present; the full upstream license text is included at
-rovnaki/protocol/LICENSE.soaphound.
+adwsome/protocol/LICENSE.soaphound.
 
 Protocol behavior and command semantics were cross-checked against:
 

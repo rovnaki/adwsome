@@ -33,7 +33,7 @@ def c(text: object, *styles: str) -> str:
 
 def banner() -> None:
     print(
-        c("rovnaki", "bold", "cyan")
+        c("adwsome", "bold", "cyan")
         + c("  ADWS Swiss-army knife ", "dim")
         + c("(Soaphound + sopa + SOAPy)", "dim"),
         flush=True,

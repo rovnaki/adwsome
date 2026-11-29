@@ -1,11 +1,11 @@
-"""Offline unit tests for the rovnaki SOAP layer."""
+"""Offline unit tests for the adwsome SOAP layer."""
 
 from __future__ import annotations
 
 import base64
 import unittest
 
-from rovnaki import soap
+from adwsome import soap
 
 
 class BuilderTests(unittest.TestCase):
