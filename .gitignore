@@ -1,0 +1,41 @@
+# Virtual environments / tooling
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.whl
+*.tar.gz
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local research / notes / lab output
+.research/
+.team/
+bloodhound/
+*.zip
+
+# Secrets and credentials created while testing
+*.pem
+*.pfx
+*.key
+*.ccache
+*.kirbi
+.env
+.env.*
+
+# OS noise
+.DS_Store
+Thumbs.db

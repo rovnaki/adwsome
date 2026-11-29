@@ -1,0 +1,8 @@
+include LICENSE
+include NOTICE
+include README.md
+include INSTALL.md
+include CONTRIBUTING.md
+include CHANGELOG.md
+include Makefile
+recursive-include tests *.py

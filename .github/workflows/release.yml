@@ -1,0 +1,37 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+          cd dist && sha256sum rovnaki-* > SHA256SUMS
+      - name: Build one-file release bundle
+        run: |
+          mkdir -p release
+          cp dist/*.whl dist/*.tar.gz dist/SHA256SUMS INSTALL.md release/
+          cd release
+          zip -q "rovnaki-${GITHUB_REF_NAME#v}-release.zip" *
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            release/*.zip
+          generate_release_notes: true
