@@ -3,7 +3,7 @@ import datetime
 import re
 import struct
 from html.entities import codepoint2name
-from typing import Self
+from typing_extensions import Self
 from xml.sax.saxutils import escape as xml_escape
 
 from .constants import DICTIONARY

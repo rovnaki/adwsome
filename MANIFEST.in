@@ -6,3 +6,4 @@ include CONTRIBUTING.md
 include CHANGELOG.md
 include Makefile
 recursive-include tests *.py
+recursive-include docs *.md

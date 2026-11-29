@@ -1,4 +1,4 @@
-.PHONY: test build verify clean
+.PHONY: test build verify clean release
 
 test:
 	python -m unittest discover -s tests -v

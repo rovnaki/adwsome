@@ -27,5 +27,5 @@ collected BloodHound output; `.gitignore` excludes the common cases.
 
 - Keep command syntax consistent with the existing `module {action}` layout and
   the shared authentication flags.
-- Update `README.md` for user-visible commands or flags.
+- Update `README.md` for the landing page and `docs/COMMANDS.md` for user-visible commands or flags.
 - Run the tests and `python -m build` before opening a pull request.

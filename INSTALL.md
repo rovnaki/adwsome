@@ -10,12 +10,12 @@ newer and network access to the domain controller's ADWS port (TCP 9389).
 ## Recommended: download the release wheel
 
 1. Open this repository's **Releases** page.
-2. Download `adwsome-0.1.0-py3-none-any.whl` and, if you want to verify it,
+2. Download `adwsome-0.1.1-py3-none-any.whl` and, if you want to verify it,
    `SHA256SUMS`.
 3. Install it with [pipx](https://pipx.pypa.io/):
 
 ```bash
-pipx install ./adwsome-0.1.0-py3-none-any.whl
+pipx install ./adwsome-0.1.1-py3-none-any.whl
 pipx inject adwsome dsinternals   # optional: shadow-credential commands
 adwsome --version
 ```
@@ -24,7 +24,7 @@ If you do not use pipx:
 
 ```bash
 python3 -m venv ~/.venvs/adwsome
-~/.venvs/adwsome/bin/pip install ./adwsome-0.1.0-py3-none-any.whl dsinternals
+~/.venvs/adwsome/bin/pip install ./adwsome-0.1.1-py3-none-any.whl dsinternals
 ~/.venvs/adwsome/bin/adwsome --version
 ```
 
@@ -46,8 +46,6 @@ pip install '.[shadow]'
 adwsome --version
 ```
 
-Replace `adwsome` with the repository owner once the project is published.
-
 ## Verify the download
 
 ```bash
@@ -64,7 +62,7 @@ adwsome --help
 ```
 
 The DC must expose ADWS on TCP 9389. Pass `--port` if it uses a non-standard
-port. See the main [README](README.md) for the full command reference.
+port. See [docs/COMMANDS.md](docs/COMMANDS.md) for the full command reference.
 
 ## Notes
 

@@ -23,7 +23,8 @@ jobs:
       - name: Build one-file release bundle
         run: |
           mkdir -p release
-          cp dist/*.whl dist/*.tar.gz dist/SHA256SUMS INSTALL.md release/
+          cp dist/*.whl dist/*.tar.gz dist/SHA256SUMS INSTALL.md README.md LICENSE NOTICE release/
+          cp -r docs release/docs
           cd release
           zip -q "adwsome-${GITHUB_REF_NAME#v}-release.zip" *
       - name: Publish GitHub release

@@ -1,6 +1,7 @@
 import struct
 
-from typing import Self, Type
+from typing import Type
+from typing_extensions import Self
 
 import logging as log
 
